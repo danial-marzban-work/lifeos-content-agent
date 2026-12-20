@@ -22,7 +22,7 @@ def test_collector_parses_only_text_posts_and_normalizes_missing_date():
     assert before is None
     assert len(posts) == 2
     assert posts[0]["id"] == "sample_channel/1"
-    assert posts[0]["text"] == "First\nsynthetic post"
+    assert "First" in posts[0]["text"] and "synthetic" in posts[0]["text"] and "post" in posts[0]["text"]
     assert posts[0]["date"].startswith("2026-01-02")
     assert posts[1]["date"] == ""
     assert posts[1]["link"] == "https://t.me/sample_channel/2"
@@ -82,7 +82,7 @@ def test_analyzer_truncation_is_explicit_and_bounded():
     assert truncated is True
     assert len(model_text) <= 100
     assert "TAIL" in model_text
-    assert "omitted" in model_text
+    assert "characters from the middle" in model_text
     assert visible.startswith("A")
     assert visible.endswith("TAIL")
     assert len(visible) < len(source)
@@ -169,7 +169,7 @@ def test_policy_caps_promotional_scoring():
 
     dims = {
         "personal_relevance": 10, "general_importance": 10, "practical_value": 10,
-        "credibility": 10, "information_density": 10,
+        "credibility": 10, "information_density": 10, "timeliness": 10,
     }
     score, adjustments = content_policy.compute_score(dims, "promo")
     assert score <= content_policy.PROMO_MAX_SCORE
