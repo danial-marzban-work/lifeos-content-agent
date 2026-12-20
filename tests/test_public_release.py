@@ -55,6 +55,7 @@ def test_scoring_stays_within_documented_range():
         "timeliness": 6, "credibility": 8, "information_density": 7,
         "category": "tutorial",
     }
-    score = content_policy.compute_score(item)
+    score, adjustments = content_policy.compute_score({key: value for key, value in item.items() if key != "category"}, item["category"])
     assert isinstance(score, int)
     assert 0 <= score <= 10
+    assert isinstance(adjustments, list)
