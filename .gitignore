@@ -1,0 +1,17 @@
+# Runtime and private data
+data/
+profile.md
+docs/index.html
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+.tmp-*
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.coverage
+htmlcov/
