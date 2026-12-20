@@ -21,7 +21,7 @@ Public Telegram pages -> collector -> local JSON
                                   -> local report
 ```
 
-See [Architecture](docs/ARCHITECTURE.md), [Deployment](docs/DEPLOYMENT.md), and [Security](SECURITY.md).
+See [Architecture](docs/ARCHITECTURE.md), [Deployment](docs/DEPLOYMENT.md), [Synthetic example](docs/EXAMPLE.md), [Roadmap](ROADMAP.md), and [Security](SECURITY.md).
 
 ## Quick start
 
@@ -32,7 +32,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Deployment](docs/DEPLOYMENT.md), and 
 5. Optionally copy `profile.example.md` to local `profile.md` and customize it with only information you consent to send to the model.
 6. Run `python fetch_telegram.py`, then `python analyze.py`.
 
-The collector writes to `data/posts.json`; analysis writes to `data/analysis.json`. These are local runtime files and are intentionally ignored by Git.
+The collector writes to `data/posts.json`; analysis writes to `data/analysis.json`. These are local runtime files and are intentionally ignored by Git. See `.env.example` for the names of supported environment variables; it is a reference file, not an automatically loaded dotenv file.
 
 ## Delivery status
 
