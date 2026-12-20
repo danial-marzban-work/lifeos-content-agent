@@ -4,7 +4,8 @@ import argparse
 import re
 from pathlib import Path
 
-DENIED = {"data", ".git", ".venv", "venv", "__pycache__", ".pytest_cache"}
+SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache"}
+DENIED_DIRS = {"data", "review_out", "audit_out", "delivery-state"}
 DENIED_FILES = {"profile.json", "profile.md", ".env"}
 PATTERNS = {
     "telegram_token": re.compile(r"\b\d{6,}:[A-Za-z0-9_-]{25,}\b"),
@@ -14,13 +15,17 @@ PATTERNS = {
     "chat_id_literal": re.compile(r"""(?i)\b(?:chat_id|CHAT_ID)\s*[:=]\s*['"]?-?\d{6,}"""),
 }
 
+
 def scan(root):
+    root = Path(root).resolve()
     findings = []
-    for path in Path(root).rglob("*"):
-        if not path.is_file():
-            continue
+    for path in root.rglob("*"):
         rel = path.relative_to(root)
-        if any(part in DENIED for part in rel.parts) or path.name in DENIED_FILES:
+        if any(part in SKIP_DIRS for part in rel.parts):
+            continue
+        if path.is_dir():
+            continue
+        if any(part in DENIED_DIRS for part in rel.parts) or path.name in DENIED_FILES:
             findings.append((str(rel), "forbidden_path"))
             continue
         try:
@@ -32,6 +37,7 @@ def scan(root):
                 line = content.count("\n", 0, match.start()) + 1
                 findings.append((f"{rel}:{line}", kind))
     return findings
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
