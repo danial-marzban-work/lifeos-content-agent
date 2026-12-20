@@ -65,4 +65,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Use synthetic examples only.
 
 ## License
 
-No license has been selected yet. All rights are reserved by default until the owner adds an explicit license. See [LICENSE_DECISION.md](LICENSE_DECISION.md).
+Licensed under the [MIT License](LICENSE). See [LICENSE_DECISION.md](LICENSE_DECISION.md) for the rationale.
