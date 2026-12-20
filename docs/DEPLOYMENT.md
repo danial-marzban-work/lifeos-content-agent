@@ -15,6 +15,6 @@ Runtime files under `data/`, local `profile.md`, and generated `docs/index.html`
 
 ## Optional outbound messaging
 
-Sender scripts are present, but no real-send GitHub Actions workflow is included. Do not invoke them until credentials, recipient IDs, message content, rate limits, and failure semantics have been reviewed. Start with a dedicated test destination.
+Outbound sender scripts are not included in this public preview. Do not copy production sender modules into this repository until their code, credentials, recipient handling, rate limits, and failure semantics have been separately sanitized and reviewed.
 
 External APIs do not provide a universal exactly-once delivery guarantee.
